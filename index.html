@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Hearthstone Realty – Buy, rent and sell property</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#10242f;--mute:#5a6b75;--line:#d9e0e5;--acc:#0e7c66;--acc-ink:#fff;--warm:#e9a23b;--err:#b3261e;--head:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a21;--card:#14262f;--ink:#e8eef1;--mute:#9db0ba;--line:#26404c;--acc:#3ec3a5;--acc-ink:#06241d;--warm:#f0b255;--err:#ff8a80;--head:#0d1a21;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a21;--card:#14262f;--ink:#e8eef1;--mute:#9db0ba;--line:#26404c;--acc:#3ec3a5;--acc-ink:#06241d;--warm:#f0b255;--err:#ff8a80;--head:#0d1a21;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:30}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--head);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{font:700 1.3rem Georgia,serif;margin-right:auto;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:4px}
+nav a,.btn-ghost{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);background:none;border:0;cursor:pointer}
+nav a:hover,.btn-ghost:hover{background:var(--line)}
+@media(max-width:640px){nav a{display:none}}
+.hero{padding:56px 0 40px;background:linear-gradient(180deg,var(--head),var(--bg))}
+.hero h1{font-size:clamp(2rem,5.5vw,3.6rem);max-width:15ch}
+.hero p{color:var(--mute);max-width:52ch;margin:14px 0 26px}
+.search{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(16,36,47,.08)}
+.tabs{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;margin-bottom:12px}
+.tabs button{border:0;background:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:820px){.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fields{grid-template-columns:1fr}}
+label{display:block;font-size:.82rem;color:var(--mute);margin-bottom:4px}
+select,input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.sub{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:34px 0 16px}
+.sub h2{font-size:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-bottom:50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:16/10;cursor:pointer}
+.art svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:10px;top:10px;background:var(--warm);color:#2a1c00;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px}
+.heart{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#444;font-size:1.2rem;cursor:pointer}
+.heart[aria-pressed="true"]{color:#d6264f}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font:700 1.3rem Georgia,serif;color:var(--acc)}
+.meta{color:var(--mute);font-size:.9rem}
+.card h3{font-size:1.08rem}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn-line{background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 14px;cursor:pointer}
+.card .btn{margin-top:auto}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mute)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 0 50px}
+.trust div{border-left:3px solid var(--acc);padding-left:14px}
+.trust b{display:block}
+.trust span{color:var(--mute);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.9rem}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,94vw);max-height:92vh;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(5,15,20,.6)}
+.dhead{position:relative}
+.dclose{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#222;font-size:1.2rem;cursor:pointer}
+.dbody{padding:20px;display:grid;gap:22px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats span{background:var(--bg);border-radius:8px;padding:5px 11px;font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px}
+.box h3{font-size:1.1rem;margin-bottom:10px}
+.emi{font:700 1.7rem Georgia,serif;color:var(--acc);margin:6px 0 10px}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.row{margin-bottom:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{color:var(--err);font-size:.82rem;min-height:1.1em;margin-top:2px}
+.ok{background:var(--bg);border-left:4px solid var(--acc);padding:12px;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:50;font-size:.92rem}
+.toast[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+header{backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:64px 0 84px;background:radial-gradient(1100px 480px at 85% -10%,rgba(20,144,122,.4),transparent 60%),linear-gradient(160deg,#07302c,#0c4a41 60%,#0f5c4f)}
+.hero .sky{position:absolute;left:0;bottom:0;width:100%;height:60%;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.5rem);letter-spacing:-.025em;max-width:13ch;color:#fff}
+.hero p{color:#c4e3dc;font-size:1.08rem}
+.search{border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.tabs button{padding:9px 26px}
+.card{border-radius:18px;box-shadow:0 1px 2px rgba(16,36,47,.06),0 8px 24px rgba(16,36,47,.07)}
+.card:hover{box-shadow:0 14px 36px rgba(16,36,47,.16)}
+.art{overflow:hidden}
+.art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.4));pointer-events:none}
+.art svg{transition:transform .5s}
+.card:hover .art svg{transform:scale(1.06)}
+.tag,.heart{z-index:2}
+.price{font-size:1.45rem}
+.card h3{font-size:1.15rem}
+.body .meta:last-of-type{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px;font-weight:500;color:var(--ink)}
+.sec-h{font-size:1.6rem;margin-top:46px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 6px}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--acc);transform:translateY(-2px)}
+.tile i{font-style:normal;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:1.5rem;color:#fff;background:hsl(var(--h) 45% 36%);flex:none}
+.tile b{display:block}.tile span{color:var(--mute);font-size:.88rem}
+.cta{margin:10px 0 56px;border-radius:22px;padding:36px;background:linear-gradient(120deg,#07302c,#0e6b5a);color:#fff;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(1.5rem,3.5vw,2.2rem);max-width:20ch}
+.cta p{margin:8px 0 0;color:#c4e3dc;max-width:46ch}
+.btn-warm{background:var(--warm);color:#2a1c00;border:0;border-radius:10px;padding:13px 24px;font-weight:700;cursor:pointer}
+.btn-warm:hover{filter:brightness(1.08)}
+footer{background:var(--head);padding:40px 0 26px}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+@media(max-width:640px){.fcols{grid-template-columns:1fr}}
+footer a{color:var(--mute);display:block;padding:3px 0;text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer h4{margin:0 0 8px;color:var(--ink)}
+.fine{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.hero h1,.hero p,.hero .search{animation:up .6s both}.hero p{animation-delay:.08s}.hero .search{animation-delay:.16s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M8 16 16 9l8 7v8h-5v-5h-6v5H8z" fill="var(--acc-ink)"/></svg>Hearthstone</a>
+<nav><a href="#listings">Listings</a><a href="#why">Why us</a><a href="#top" id="sellLink">Sell with us</a></nav>
+<button class="btn-ghost" id="savedBtn" aria-pressed="false">♡ Saved (<span id="savedCount">0</span>)</button>
+<button class="btn-ghost" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><svg class="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" fill-opacity=".07"><rect x="40" y="150" width="90" height="150"/><rect x="150" y="90" width="70" height="210"/><rect x="240" y="170" width="110" height="130"/><rect x="370" y="60" width="80" height="240"/><rect x="470" y="130" width="100" height="170"/><rect x="590" y="100" width="70" height="200"/><rect x="680" y="160" width="120" height="140"/><rect x="820" y="70" width="90" height="230"/><rect x="930" y="140" width="80" height="160"/><rect x="1030" y="100" width="110" height="200"/></g><g fill="#e9a23b" fill-opacity=".55"><rect x="168" y="120" width="10" height="14"/><rect x="392" y="100" width="10" height="14"/><rect x="840" y="110" width="10" height="14"/><rect x="1060" y="140" width="10" height="14"/><rect x="610" y="140" width="10" height="14"/></g></svg><div class="wrap">
+<h1>Find the place you’ll call home.</h1>
+<p>Verified listings across major Indian cities. Search, save favourites, work out your monthly EMI and talk to an agent in minutes.</p>
+<div class="search" role="search">
+<div class="tabs" role="group" aria-label="Listing type"><button data-mode="buy" aria-pressed="true">Buy</button><button data-mode="rent" aria-pressed="false">Rent</button></div>
+<div class="fields">
+<div><label for="fCity">City</label><select id="fCity"></select></div>
+<div><label for="fType">Property type</label><select id="fType"></select></div>
+<div><label for="fBudget">Budget</label><select id="fBudget"></select></div>
+<div><label for="fSort">Sort by</label><select id="fSort"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+</div></div>
+</div></section>
+
+<section class="wrap"><h2 class="sec-h">Browse by property type</h2><div class="tiles">
+<button class="tile" data-type="Apartment" style="--h:200"><i aria-hidden="true">▦</i><div><b>Apartments</b><span>6 listings</span></div></button>
+<button class="tile" data-type="Villa" style="--h:150"><i aria-hidden="true">⌂</i><div><b>Villas</b><span>2 listings</span></div></button>
+<button class="tile" data-type="Plot" style="--h:95"><i aria-hidden="true">◫</i><div><b>Plots</b><span>2 listings</span></div></button>
+<button class="tile" data-type="Commercial" style="--h:20"><i aria-hidden="true">▤</i><div><b>Commercial</b><span>2 listings</span></div></button>
+</div></section>
+<section class="wrap" id="listings">
+<div class="sub"><h2 id="resTitle">Properties for sale</h2><span class="meta" id="resCount" aria-live="polite"></span></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap" id="why">
+<div class="trust">
+<div><b>Verified listings</b><span>Every owner and document is checked before a property goes live.</span></div>
+<div><b>No hidden brokerage</b><span>See the full fee upfront, before you contact anyone.</span></div>
+<div><b>Your data stays yours</b><span>Enquiries are validated and never shared without consent.</span></div>
+</div>
+</section>
+<section class="wrap"><div class="cta"><div><h2>Selling or renting out a property?</h2><p>List it with Hearthstone and reach verified buyers and tenants. We handle photos, paperwork and viewings.</p></div><button class="btn-warm" data-sell>List your property</button></div></section>
+</main>
+<footer><div class="wrap"><div class="fcols"><div><h4>Hearthstone Realty</h4><span>Verified homes, plots and commercial space across India’s major cities.</span></div><div><h4>Explore</h4><a href="#listings">All listings</a><a href="#why">Why Hearthstone</a><a href="#top">Search again</a></div><div><h4>Company</h4><a href="#top">About us</a><a href="#top">Careers</a><a href="#top">Contact</a></div></div><div class="fine">© 2026 Hearthstone Realty. Demo website: listings and prices are sample data.</div></div></footer>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div id="dBody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const P=[
+{id:1,t:"Skyline 3BHK with sea view",city:"Mumbai",area:"Powai",type:"Apartment",mode:"buy",price:28500000,bd:3,ba:3,sf:1450,hue:200},
+{id:2,t:"Garden villa near tech park",city:"Bengaluru",area:"Whitefield",type:"Villa",mode:"buy",price:42000000,bd:4,ba:4,sf:3200,hue:150},
+{id:3,t:"Bright 2BHK, ready to move",city:"Pune",area:"Baner",type:"Apartment",mode:"rent",price:32000,bd:2,ba:2,sf:1050,hue:30},
+{id:4,t:"Corner plot, gated sector",city:"Chandigarh",area:"Sector 48",type:"Plot",mode:"buy",price:16000000,bd:0,ba:0,sf:2400,hue:95},
+{id:5,t:"Street-facing retail shop",city:"Delhi",area:"Dwarka",type:"Commercial",mode:"buy",price:9500000,bd:0,ba:1,sf:600,hue:20},
+{id:6,t:"Furnished studio flat",city:"Hyderabad",area:"Gachibowli",type:"Apartment",mode:"rent",price:22000,bd:1,ba:1,sf:520,hue:270},
+{id:7,t:"Lakeview family villa",city:"Jaipur",area:"Ajmer Road",type:"Villa",mode:"buy",price:19500000,bd:4,ba:3,sf:2800,hue:340},
+{id:8,t:"Co-working office floor",city:"Gurugram",area:"Golf Course Rd",type:"Commercial",mode:"rent",price:85000,bd:0,ba:2,sf:1800,hue:215},
+{id:9,t:"Compact 2BHK near IT corridor",city:"Chennai",area:"OMR",type:"Apartment",mode:"buy",price:7800000,bd:2,ba:2,sf:980,hue:175},
+{id:10,t:"Spacious 3BHK, quiet block",city:"Delhi",area:"Saket",type:"Apartment",mode:"rent",price:65000,bd:3,ba:3,sf:1600,hue:50},
+{id:11,t:"Residential plot, clear title",city:"Pune",area:"Hinjewadi",type:"Plot",mode:"buy",price:4800000,bd:0,ba:0,sf:1500,hue:110},
+{id:12,t:"Sky penthouse with terrace",city:"Mumbai",area:"Bandra West",type:"Apartment",mode:"buy",price:95000000,bd:4,ba:5,sf:3900,hue:245}
+];
+const BUD={buy:[["Any budget",0],["Up to ₹50 L",5e6],["Up to ₹1 Cr",1e7],["Up to ₹2 Cr",2e7],["Up to ₹5 Cr",5e7]],rent:[["Any budget",0],["Up to ₹25,000",25e3],["Up to ₹50,000",5e4],["Up to ₹90,000",9e4]]};
+const S={mode:"buy",city:"",type:"",budget:0,sort:"new",savedOnly:false,saved:new Set()};
+try{JSON.parse(localStorage.getItem("hs-saved")||"[]").forEach(i=>{if(Number.isInteger(i))S.saved.add(i)})}catch(e){}
+const persist=()=>{try{localStorage.setItem("hs-saved",JSON.stringify([...S.saved]))}catch(e){}};
+const inr=n=>n>=1e7?"₹"+(n/1e7).toFixed(2).replace(/\.?0+$/,"")+" Cr":n>=1e5?"₹"+(n/1e5).toFixed(1).replace(/\.0$/,"")+" L":"₹"+Math.round(n).toLocaleString("en-IN");
+const priceTxt=p=>p.mode==="rent"?inr(p.price)+" / month":inr(p.price);
+function art(p){
+ const h=p.hue,sky=`hsl(${h} 55% 78%)`,sky2=`hsl(${(h+30)%360} 60% 90%)`,wall=`hsl(${h} 35% 38%)`,roof=`hsl(${(h+180)%360} 30% 30%)`,gr=`hsl(${(h+90)%360} 35% 48%)`;
+ let b="";
+ if(p.type==="Apartment")b=`<rect x="110" y="30" width="100" height="120" fill="${wall}"/>`+[0,1,2,3,4].map(r=>`<rect x="122" y="${42+r*22}" width="18" height="12" fill="#fff" opacity=".8"/><rect x="150" y="${42+r*22}" width="18" height="12" fill="#fff" opacity=".8"/><rect x="178" y="${42+r*22}" width="18" height="12" fill="#fff" opacity=".8"/>`).join("");
+ else if(p.type==="Villa")b=`<rect x="90" y="85" width="140" height="65" fill="${wall}"/><polygon points="80,85 160,40 240,85" fill="${roof}"/><rect x="146" y="112" width="28" height="38" fill="#fff" opacity=".85"/><rect x="104" y="100" width="24" height="20" fill="#fff" opacity=".8"/><rect x="192" y="100" width="24" height="20" fill="#fff" opacity=".8"/>`;
+ else if(p.type==="Commercial")b=`<rect x="80" y="70" width="160" height="80" fill="${wall}"/><rect x="80" y="62" width="160" height="14" fill="${roof}"/><rect x="96" y="96" width="128" height="54" fill="#fff" opacity=".75"/>`;
+ else b=`<path d="M70 150 L100 105 L220 105 L250 150Z" fill="none" stroke="${wall}" stroke-width="3" stroke-dasharray="8 6"/><rect x="150" y="70" width="4" height="40" fill="${wall}"/><polygon points="154,70 184,80 154,90" fill="${roof}"/>`;
+ return `<svg viewBox="0 0 320 200" role="img" aria-label="${esc(p.type)} illustration"><rect width="320" height="200" fill="${sky}"/><circle cx="260" cy="42" r="22" fill="${sky2}"/>${b}<rect y="150" width="320" height="50" fill="${gr}"/></svg>`;
+}
+function list(){
+ let r=P.filter(p=>p.mode===S.mode&&(!S.city||p.city===S.city)&&(!S.type||p.type===S.type)&&(!S.budget||p.price<=S.budget)&&(!S.savedOnly||S.saved.has(p.id)));
+ if(S.sort==="lo")r.sort((a,b)=>a.price-b.price);else if(S.sort==="hi")r.sort((a,b)=>b.price-a.price);else r.sort((a,b)=>b.id-a.id);
+ return r;
+}
+function render(){
+ const r=list();
+ $("#resTitle").textContent=S.savedOnly?"Your saved properties":S.mode==="buy"?"Properties for sale":"Properties for rent";
+ $("#resCount").textContent=r.length+(r.length===1?" property":" properties");
+ $("#savedCount").textContent=S.saved.size;
+ $("#savedBtn").setAttribute("aria-pressed",S.savedOnly);
+ $("#grid").innerHTML=r.length?r.map(p=>`<article class="card"><div class="art" data-open="${p.id}">${art(p)}<span class="tag">${esc(p.type)}</span><button class="heart" data-save="${p.id}" aria-pressed="${S.saved.has(p.id)}" aria-label="Save ${esc(p.t)}">${S.saved.has(p.id)?"♥":"♡"}</button></div><div class="body"><div class="price">${priceTxt(p)}</div><h3>${esc(p.t)}</h3><div class="meta">${esc(p.area)}, ${esc(p.city)}</div><div class="meta">${p.bd?p.bd+" bed · ":""}${p.ba?p.ba+" bath · ":""}${p.sf.toLocaleString("en-IN")} sq ft</div><button class="btn" data-open="${p.id}">View details</button></div></article>`).join(""):`<div class="empty"><h3>No properties match</h3><p>Try a different city, a higher budget or clear the saved filter.</p></div>`;
+}
+function fillFilters(){
+ const cities=[...new Set(P.filter(p=>p.mode===S.mode).map(p=>p.city))].sort();
+ const types=[...new Set(P.filter(p=>p.mode===S.mode).map(p=>p.type))].sort();
+ $("#fCity").innerHTML='<option value="">All cities</option>'+cities.map(c=>`<option>${esc(c)}</option>`).join("");
+ $("#fType").innerHTML='<option value="">All types</option>'+types.map(c=>`<option>${esc(c)}</option>`).join("");
+ $("#fBudget").innerHTML=BUD[S.mode].map(b=>`<option value="${b[1]}">${esc(b[0])}</option>`).join("");
+ S.city="";S.type="";S.budget=0;
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,2400)}
+function toggleSave(id){S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();toast(S.saved.has(id)?"Saved to your list":"Removed from saved");render()}
+
+let lastSent=0,openId=null;
+function openDlg(id){
+ const p=P.find(x=>x.id===id);if(!p)return;openId=id;
+ const buy=p.mode==="buy";
+ $("#dBody").innerHTML=`<div class="dhead">${art(p).replace('<svg','<svg style="max-height:280px"')}<button class="dclose" id="dClose" aria-label="Close">✕</button></div>
+ <div class="dbody"><div><div class="price">${priceTxt(p)}</div><h2 id="dTitle">${esc(p.t)}</h2><div class="meta">${esc(p.area)}, ${esc(p.city)}</div></div>
+ <div class="stats"><span>${esc(p.type)}</span>${p.bd?`<span>${p.bd} bedrooms</span>`:""}${p.ba?`<span>${p.ba} bathrooms</span>`:""}<span>${p.sf.toLocaleString("en-IN")} sq ft</span><span>${inr(p.price/p.sf)} per sq ft${buy?"":" / month"}</span></div>
+ <div class="two">
+ ${buy?`<div class="box"><h3>EMI calculator</h3><div class="emi" id="emiOut"></div>
+ <div class="row"><label for="dp">Down payment: <b id="dpV"></b></label><input type="range" id="dp" min="10" max="80" value="20"></div>
+ <div class="row"><label for="rt">Interest rate: <b id="rtV"></b></label><input type="range" id="rt" min="6" max="14" step=".1" value="8.5"></div>
+ <div class="row"><label for="yr">Tenure: <b id="yrV"></b></label><input type="range" id="yr" min="5" max="30" value="20"></div></div>`
+ :`<div class="box"><h3>Rental terms</h3><p class="meta">Security deposit is usually two months’ rent (${inr(p.price*2)}). Lock-in period: 11 months. Maintenance is billed separately by the society.</p></div>`}
+ <div class="box"><h3>Contact an agent</h3>
+ <form id="enq" novalidate autocomplete="on">
+ <div class="hp" aria-hidden="true"><label>Leave blank<input id="web" tabindex="-1" autocomplete="off"></label></div>
+ <div class="row"><label for="nm">Full name</label><input id="nm" maxlength="60" autocomplete="name"><div class="err" id="e-nm"></div></div>
+ <div class="row"><label for="ph">Mobile number</label><input id="ph" inputmode="numeric" maxlength="10" autocomplete="tel-national"><div class="err" id="e-ph"></div></div>
+ <div class="row"><label for="em">Email</label><input id="em" type="email" maxlength="80" autocomplete="email"><div class="err" id="e-em"></div></div>
+ <div class="row"><label for="ms">Message (optional)</label><textarea id="ms" rows="2" maxlength="300"></textarea></div>
+ <button class="btn" type="submit">Request a callback</button></form><div id="enqOut" aria-live="polite"></div></div></div></div>`;
+ if(buy)emi(p);
+ const d=$("#dlg");if(!d.open)d.showModal();
+ $("#dClose").onclick=()=>d.close();
+ $("#enq").addEventListener("submit",e=>submit(e,p));
+}
+function emi(p){
+ const f=()=>{const dp=+$("#dp").value,rt=+$("#rt").value,yr=+$("#yr").value;
+ const L=p.price*(1-dp/100),r=rt/1200,n=yr*12,m=L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ $("#dpV").textContent=dp+"% ("+inr(p.price*dp/100)+")";$("#rtV").textContent=rt+"%";$("#yrV").textContent=yr+" years";
+ $("#emiOut").textContent=inr(m)+" / month"};
+ ["dp","rt","yr"].forEach(i=>$("#"+i).addEventListener("input",f));f();
+}
+function submit(e,p){
+ e.preventDefault();
+ const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),em=$("#em").value.trim();
+ const er={nm:/^[A-Za-z][A-Za-z .'’-]{1,59}$/.test(nm)?"":"Enter your full name (letters only).",
+  ph:/^[6-9]\d{9}$/.test(ph)?"":"Enter a valid 10-digit Indian mobile number.",
+  em:/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(em)?"":"Enter a valid email address."};
+ for(const k in er)$("#e-"+k).textContent=er[k];
+ if(Object.values(er).some(Boolean))return;
+ if($("#web").value){return}
+ const now=Date.now();
+ if(now-lastSent<30000){$("#enqOut").innerHTML='<p class="err">Please wait a few seconds before sending another request.</p>';return}
+ lastSent=now;
+ $("#enqOut").innerHTML=`<p class="ok">Thanks, ${esc(nm.split(" ")[0])}. An agent will call you about “${esc(p.t)}” within one working day.</p>`;
+ e.target.reset();
+}
+document.addEventListener("click",e=>{
+ const s=e.target.closest("[data-save]");if(s){e.stopPropagation();toggleSave(+s.dataset.save);return}
+ const o=e.target.closest("[data-open]");if(o){openDlg(+o.dataset.open);return}
+ if(e.target.closest("[data-sell]")){toast("Seller onboarding opens soon. Call our desk to list a property.");return}
+ const t=e.target.closest("[data-type]");if(t){const ty=t.dataset.type;if(!P.some(p=>p.mode===S.mode&&p.type===ty)){S.mode="buy";document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode==="buy"))}fillFilters();S.type=ty;$("#fType").value=ty;render();$("#listings").scrollIntoView({behavior:"smooth"});return}
+ const m=e.target.closest("[data-mode]");if(m){S.mode=m.dataset.mode;document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b===m));fillFilters();render()}
+});
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+$("#fCity").onchange=e=>{S.city=e.target.value;render()};
+$("#fType").onchange=e=>{S.type=e.target.value;render()};
+$("#fBudget").onchange=e=>{S.budget=+e.target.value;render()};
+$("#fSort").onchange=e=>{S.sort=e.target.value;render()};
+$("#savedBtn").onclick=()=>{S.savedOnly=!S.savedOnly;render();$("#listings").scrollIntoView({behavior:"smooth"})};
+$("#sellLink").onclick=e=>{e.preventDefault();toast("Seller onboarding opens soon. Call our desk to list a property.")};
+$("#themeBtn").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+fillFilters();render();
+})();
+</script>
+</body>
+</html>
